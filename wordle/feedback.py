@@ -6,6 +6,7 @@ from collections import Counter
 GREY = 0
 YELLOW = 1
 GREEN = 2 
+NUM_PATTERNS = 3**5 # this the total number of patterns possible (243)
 
 def feedback(guess: str, answer: str): 
     """ Return one colour per letter of guess,
@@ -40,3 +41,11 @@ def pattern_to_str(pattern: tuple[int, ...]):
     """Turn the numbered tuple of colour indicators into printable form"""
     return "".join({GREY: ".", YELLOW: "Y", GREEN: "G"}[p] for p in pattern)
 
+def pattern_to_id(pattern: tuple[int, ...]) :
+    """Encode a pattern as a base-3 number in [0, 243)."""
+    #this allows for faster counting of words in each patter for entropy. 
+    value = 0 
+    for p in pattern: 
+        # multiplying by 3 shifts the digit one place to the left
+        value = value * 3 + p 
+    return value 
